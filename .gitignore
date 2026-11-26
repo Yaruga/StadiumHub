@@ -1,0 +1,31 @@
+# Dane dostępowe i zmienne środowiskowe
+.env
+.env.*
+!.env.example
+
+# Zależności Node.js
+node_modules/
+
+# Pliki generowane przez Next.js
+.next/
+out/
+build/
+dist/
+
+# Wyniki testów
+coverage/
+test-results/
+playwright-report/
+
+# Pliki tymczasowe i logi
+*.log
+*.tsbuildinfo
+*.tmp
+
+# Kopie zapasowe baz danych
+*.backup
+*.dump
+
+# Pliki systemowe
+.DS_Store
+Thumbs.db
