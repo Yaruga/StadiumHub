@@ -31,9 +31,9 @@ Główne funkcjonalności:
 | TypeScript | 5.9.3 | Język | Kontrola typów danych |
 | PostgreSQL | 18.3 | Baza danych | Przechowywanie danych |
 | pg | 8.23.1 | Biblioteka | Połączenie z bazą danych |
+| Playwright | 1.65.1 | C | Testy automatyczne API i UI |
 
-Framework testowy kategorii C zostanie dodany
-w części trzeciej projektu.
+
 
 ## 3. Wymagania
 
@@ -141,6 +141,18 @@ Adres aplikacji: http://localhost:3000
 
 Sprawdzenie połączenia z bazą:
 http://localhost:3000/api/health
+
+### 4.5. Uruchomienie produkcyjne
+
+W katalogu web wykonać:
+
+```powershell
+npm.cmd run build
+npm.cmd run start -- --hostname 127.0.0.1 --port 3000
+```
+
+Kompilacja i lokalne uruchomienie wersji produkcyjnej
+zakończyły się powodzeniem.
 
 ## 5. Dokumentacja API REST
 
@@ -277,27 +289,119 @@ Odpowiedź – HTTP 404 Not Found:
 - Przechowywanie danych dostępowych w pliku .env.
 - Wykluczenie pliku .env z repozytorium.
 
+### Audyt bezpieczeństwa
+
+Przeprowadzono kontrolę parametryzacji zapytań SQL,
+uprawnień użytkownika PostgreSQL oraz wstępną
+kontrolę kodu pod kątem XSS.
+
+Audyt zależności wykonano w katalogu web:
+
+```powershell
+npm.cmd audit
+npm.cmd audit --omit=dev
+```
+
+Wynik audytu z dnia 30.11.2026:
+0 wykrytych podatności w obu przypadkach.
+
+Wynik nie stanowi gwarancji pełnego bezpieczeństwa.
+Aplikacja przeznaczona jest do pracy lokalnej.
+Uwierzytelnianie i autoryzacja użytkowników pozostają
+elementami przyszłej rozbudowy.
+
 ## 8. Testowanie
 
 Kontrola poprawności kodu w katalogu web:
 
 ```powershell
 npx.cmd tsc --noEmit
-npx.cmd eslint src
+npx.cmd eslint src tests playwright.config.ts
 ```
 
-Testy integralności bazy danych w głównym katalogu projektu:
+### Przygotowanie środowiska testowego
+
+Testy wykorzystują oddzielną bazę PostgreSQL
+stadiumhub_install_test oraz przeglądarkę Chromium.
+
+W przypadku nowej instalacji należy utworzyć bazę
+testową jako administrator PostgreSQL:
+
+```sql
+CREATE DATABASE stadiumhub_install_test
+OWNER stadiumhub_owner;
+
+GRANT CONNECT ON DATABASE stadiumhub_install_test
+TO stadiumhub_app;
+```
+
+Następnie wykonać migracje i wprowadzić dane
+demonstracyjne zgodnie z punktem 4.1, wskazując
+bazę stadiumhub_install_test.
+
+Główna baza stadiumhub musi już istnieć,
+ponieważ odwołuje się do niej migracja 02.
+
+Testy zakładają dane demonstracyjne z nowej bazy,
+w której stadion, pierwszy mecz i sektor A mają ID 1.
+Konfiguracja Playwright wykorzystuje dane dostępowe
+użytkownika stadiumhub_app z pliku .env.
+
+### Uruchomienie testów automatycznych
+
+W katalogu web wykonać:
 
 ```powershell
-psql -X -h 127.0.0.1 -p 5432 -U stadiumhub_owner -d stadiumhub -v ON_ERROR_STOP=1 -f ".\database\tests\02_testy_integralnosci.sql"
+npm.cmd ci
+npx.cmd playwright install chromium
+npm.cmd run test:e2e
 ```
 
-Dotychczasowe testy manualne potwierdziły działanie
-operacji CRUD, walidacji danych, obsługi błędów,
-wyszukiwania, filtrowania, sortowania i stronicowania.
+Playwright automatycznie kompiluje i uruchamia
+aplikację w trybie produkcyjnym na porcie 3010.
 
-Automatyczne testy aplikacji oraz pełny audyt bezpieczeństwa
-zostaną wykonane w części trzeciej projektu.
+Wyświetlenie raportu:
+
+```powershell
+npm.cmd run test:report
+```
+
+### Scenariusze testowe
+
+| Test | Scenariusz | Wynik |
+|---|---|---|
+| T01 | Połączenie z bazą danych | PASS |
+| T02 | Pobieranie listy meczów | PASS |
+| T03 | Dodawanie meczu | PASS |
+| T04 | Edytowanie meczu | PASS |
+| T05 | Usuwanie meczu | PASS |
+| T06 | Odrzucenie identycznych drużyn | PASS |
+| T07 | Dodawanie puli biletowej | PASS |
+| T08 | Odrzucenie zbyt dużego limitu miejsc | PASS |
+| T09 | Wyszukiwanie i filtrowanie | PASS |
+| T10 | Nawigacja i szczegóły meczu | PASS |
+| T11 | Wyszukiwanie przez interfejs | PASS |
+| T12 | Walidacja pustego formularza | PASS |
+
+### Testy integralności bazy danych
+
+W głównym katalogu projektu wykonać:
+
+```powershell
+psql -X -h 127.0.0.1 -p 5432 -U stadiumhub_owner -d stadiumhub_install_test -v ON_ERROR_STOP=1 -f ".\database\tests\02_testy_integralnosci.sql"
+```
+
+### Podsumowanie wyników
+
+| Rodzaj testów | Wynik |
+|---|---|
+| Testy REST API | 9/9 |
+| Testy interfejsu użytkownika | 3/3 |
+| Wszystkie testy Playwright | 12/12 |
+| Testy integralności PostgreSQL | 17/17 |
+
+Wszystkie scenariusze automatyczne zakończyły się
+powodzeniem.
 
 ---
 
@@ -334,4 +438,12 @@ responsywny układ dostosowany do urządzeń mobilnych.
 ### Widok mobilny
 
 ![Widok mobilny](docs/screenshots/03-widok-mobilny.png)
+
+### Raport testów Playwright
+
+![Raport Playwright](docs/screenshots/04-testy-playwright.png)
+
+### Testy integralności PostgreSQL
+
+![Testy PostgreSQL](docs/screenshots/05-testy-postgresql.png)
 
