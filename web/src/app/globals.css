@@ -1,4 +1,399 @@
+
+:root {
+  --stadium-sidebar: #14243a;
+  --stadium-sidebar-hover: #233b57;
+  --stadium-primary: #2563eb;
+  --stadium-primary-hover: #1d4ed8;
+  --stadium-background: #f1f5f9;
+  --stadium-surface: #ffffff;
+  --stadium-text: #172033;
+  --stadium-muted: #64748b;
+  --stadium-border: #e2e8f0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
-  background-color: #f4f6f9;
-  color: #212529;
+  margin: 0;
+  background-color: var(--stadium-background);
+  color: var(--stadium-text);
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  min-height: 100vh;
+}
+
+.stadium-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Menu boczne */
+
+.stadium-sidebar {
+  width: 250px;
+  flex-shrink: 0;
+  background-color: var(--stadium-sidebar);
+  color: #ffffff;
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.stadium-brand {
+  font-size: 27px;
+  font-weight: 800;
+  color: #ffffff;
+  text-decoration: none;
+  letter-spacing: -1px;
+}
+
+.stadium-brand span {
+  color: #60a5fa;
+}
+
+.stadium-brand:hover {
+  color: #ffffff;
+}
+
+.sidebar-description {
+  color: #cbd5e1;
+  font-size: 13px;
+  margin-top: 5px;
+  margin-bottom: 36px;
+}
+
+.sidebar-label {
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.sidebar-nav {
+  gap: 7px;
+}
+
+.sidebar-nav .nav-link {
+  color: #cbd5e1;
+  border-radius: 8px;
+  padding: 12px 15px;
+  font-weight: 500;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.sidebar-nav .nav-link:hover {
+  color: #ffffff;
+  background-color: var(--stadium-sidebar-hover);
+}
+
+.sidebar-nav .nav-link.active {
+  background-color: var(--stadium-primary);
+  color: #ffffff;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 40px;
+  color: #94a3b8;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* Obszar główny */
+
+.stadium-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.stadium-header {
+  min-height: 70px;
+  background-color: var(--stadium-surface);
+  border-bottom: 1px solid var(--stadium-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 30px;
+  gap: 15px;
+}
+
+.stadium-main {
+  flex: 1;
+  padding: 30px;
+}
+
+.stadium-footer {
+  padding: 18px 30px;
+  color: var(--stadium-muted);
+  font-size: 13px;
+  border-top: 1px solid var(--stadium-border);
+}
+
+/* Komponenty Bootstrap */
+
+.card {
+  border: 1px solid var(--stadium-border);
+  border-radius: 12px;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--stadium-primary);
+  --bs-btn-border-color: var(--stadium-primary);
+  --bs-btn-hover-bg: var(--stadium-primary-hover);
+  --bs-btn-hover-border-color: var(--stadium-primary-hover);
+  --bs-btn-active-bg: var(--stadium-primary-hover);
+  --bs-btn-active-border-color: var(--stadium-primary-hover);
+}
+
+.page-title {
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.page-description {
+  color: var(--stadium-muted);
+  margin-bottom: 28px;
+}
+
+/* Responsywność */
+
+@media (max-width: 767.98px) {
+  .stadium-layout {
+    flex-direction: column;
+  }
+
+  .stadium-sidebar {
+    width: 100%;
+    padding: 18px;
+  }
+
+  .sidebar-description {
+    margin-bottom: 16px;
+  }
+
+  .sidebar-nav {
+    flex-direction: row !important;
+    flex-wrap: wrap;
+  }
+
+  .sidebar-nav .nav-link {
+    padding: 10px 15px;
+  }
+
+  .sidebar-footer {
+    display: none;
+  }
+
+  .stadium-header {
+    min-height: 60px;
+    padding: 15px 20px;
+  }
+
+  .stadium-main {
+    padding: 20px 15px;
+  }
+
+  .stadium-footer {
+    padding: 15px 20px;
+  }
+
+  .page-title {
+    font-size: 25px;
+  }
+}
+
+
+/* Panel główny */
+
+.dashboard-stat {
+  border-top: 4px solid var(--stadium-primary);
+  transition: box-shadow 0.2s;
+}
+
+.dashboard-stat:hover {
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08) !important;
+}
+
+.stat-title {
+  color: var(--stadium-muted);
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.stat-value {
+  color: var(--stadium-text);
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+.stat-description {
+  color: var(--stadium-muted);
+  font-size: 13px;
+}
+
+.dashboard-match {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--stadium-border);
+}
+
+.dashboard-match:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.match-team-name {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.match-information {
+  color: var(--stadium-muted);
+  font-size: 13px;
+}
+
+@media (max-width: 767.98px) {
+  .stat-value {
+    font-size: 28px;
+  }
+
+  .dashboard-match {
+    padding: 14px 0;
+  }
+}
+
+
+/* =========================================
+   StadiumHub - responsywnosc interfejsu
+   ========================================= */
+
+.stadium-content,
+.stadium-main {
+  min-width: 0;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.stadium-main .card {
+  max-width: 100%;
+}
+
+.stadium-main .table th {
+  white-space: nowrap;
+}
+
+/* Tablety i mniejsze komputery */
+
+@media (max-width: 991.98px) {
+  .stadium-layout {
+    flex-direction: column;
+  }
+
+  .stadium-sidebar {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+    min-height: 0;
+    flex: none;
+    padding: 16px;
+  }
+
+  .stadium-content {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .stadium-header {
+    padding: 16px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .stadium-main {
+    padding: 20px;
+  }
+
+  .sidebar-nav {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .sidebar-nav a {
+    flex: 0 1 auto;
+  }
+
+  .sidebar-label,
+  .sidebar-footer {
+    display: none;
+  }
+
+  .sidebar-description {
+    margin-bottom: 12px;
+  }
+}
+
+/* Smartfony */
+
+@media (max-width: 575.98px) {
+  .stadium-main {
+    padding: 12px;
+  }
+
+  .stadium-header {
+    padding: 12px;
+    font-size: 0.875rem;
+  }
+
+  .stadium-brand {
+    font-size: 1.4rem;
+  }
+
+  .stadium-main .page-title {
+    font-size: 1.5rem;
+  }
+
+  .stadium-main .page-description {
+    font-size: 0.875rem;
+  }
+
+  .stadium-main .card-body {
+    padding: 16px !important;
+  }
+
+  .stadium-main .table {
+    font-size: 0.875rem;
+  }
+
+  .stadium-main .table td {
+    min-width: 70px;
+  }
+
+  .stadium-main .table td:last-child {
+    min-width: 150px;
+  }
+
+  .stadium-main .form-control,
+  .stadium-main .form-select {
+    font-size: 16px;
+  }
+
+  .stadium-footer {
+    padding: 12px;
+    text-align: center;
+    font-size: 0.8rem;
+  }
 }

@@ -298,3 +298,40 @@ wyszukiwania, filtrowania, sortowania i stronicowania.
 
 Automatyczne testy aplikacji oraz pełny audyt bezpieczeństwa
 zostaną wykonane w części trzeciej projektu.
+
+---
+
+## 9. Interfejs użytkownika – część 2
+
+Interfejs aplikacji wykonano przy użyciu React, Next.js
+oraz Bootstrap. Został zintegrowany z REST API.
+
+### Strony aplikacji
+
+| Ścieżka | Opis |
+|---|---|
+| `/` | Panel główny i statystyki. |
+| `/matches` | Lista meczów z wyszukiwaniem i filtrami. |
+| `/matches/new` | Dodawanie meczu. |
+| `/matches/[id]` | Szczegóły meczu i zarządzanie pulami biletowymi. |
+| `/matches/[id]/edit` | Edycja meczu. |
+
+Interfejs obsługuje operacje CRUD, walidację formularzy,
+komunikaty błędów, stany ładowania, filtrowanie,
+sortowanie oraz stronicowanie. Aplikacja posiada
+responsywny układ dostosowany do urządzeń mobilnych.
+
+## 10. Zrzuty ekranu
+
+### Panel główny
+
+![Panel główny](docs/screenshots/01-panel-glowny.png)
+
+### Lista meczów
+
+![Lista meczów](docs/screenshots/02-lista-meczow.png)
+
+### Widok mobilny
+
+![Widok mobilny](docs/screenshots/03-widok-mobilny.png)
+
